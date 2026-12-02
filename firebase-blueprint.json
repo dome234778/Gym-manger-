@@ -1,0 +1,307 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google user profile and active gym workspace reference",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Verified Google email" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "activeGymId": { "type": "string", "description": "Currently selected gym workspace ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "email", "displayName", "activeGymId", "createdAt", "updatedAt"]
+    },
+    "GymWorkspace": {
+      "title": "GymWorkspace",
+      "description": "Gym business profile, WhatsApp template settings, and authorized staff emails",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "gymName": { "type": "string" },
+        "gymPhone": { "type": "string" },
+        "gymAddress": { "type": "string" },
+        "whatsappMode": { "type": "string", "enum": ["MANUAL", "CLOUD_API"] },
+        "whatsappPhoneNumberId": { "type": "string" },
+        "whatsappTemplateExpiry7d": { "type": "string" },
+        "whatsappTemplateExpiry3d": { "type": "string" },
+        "whatsappTemplateExpiryToday": { "type": "string" },
+        "whatsappTemplatePaymentPending": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerEmail", "gymName", "whatsappMode", "staffEmails", "createdAt", "updatedAt"]
+    },
+    "MembershipPlan": {
+      "title": "MembershipPlan",
+      "description": "Gym membership plan (Monthly, Quarterly, Half-Yearly, Yearly, Custom)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "name": { "type": "string" },
+        "durationDays": { "type": "integer" },
+        "durationType": { "type": "string", "enum": ["MONTHLY", "QUARTERLY", "HALF_YEARLY", "YEARLY", "CUSTOM"] },
+        "priceInr": { "type": "number" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "staffEmails", "name", "durationDays", "durationType", "priceInr", "active", "createdAt", "updatedAt"]
+    },
+    "GymMember": {
+      "title": "GymMember",
+      "description": "Registered gym member profile, plan assignment, and expiry status",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "memberCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "address": { "type": "string" },
+        "emergencyContactName": { "type": "string" },
+        "emergencyContactPhone": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "planPriceInr": { "type": "number" },
+        "joiningDate": { "type": "string" },
+        "startDate": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "membershipStatus": { "type": "string", "enum": ["ACTIVE", "EXPIRED", "PENDING"] },
+        "pendingBalanceInr": { "type": "number" },
+        "whatsappConsent": { "type": "boolean" },
+        "assignedTrainerId": { "type": "string" },
+        "assignedTrainerName": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "staffEmails", "memberCode", "fullName", "phone", "age", "gender",
+        "address", "emergencyContactName", "emergencyContactPhone", "planId", "planName",
+        "planPriceInr", "joiningDate", "startDate", "expiryDate", "membershipStatus",
+        "pendingBalanceInr", "whatsappConsent", "createdByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "MemberPayment": {
+      "title": "MemberPayment",
+      "description": "Verified INR payment record and receipt data",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "memberId": { "type": "string" },
+        "memberCode": { "type": "string" },
+        "memberName": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "amountPaidInr": { "type": "number" },
+        "planTotalInr": { "type": "number" },
+        "pendingBalanceInr": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "ONLINE"] },
+        "transactionId": { "type": "string" },
+        "paymentDate": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID"] },
+        "verified": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "staffEmails", "memberId", "memberCode", "memberName", "planId", "planName",
+        "amountPaidInr", "planTotalInr", "pendingBalanceInr", "paymentMode", "transactionId",
+        "paymentDate", "receiptNumber", "paymentStatus", "verified", "recordedByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Member check-in record via QR or Member ID",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "memberId": { "type": "string" },
+        "memberCode": { "type": "string" },
+        "memberName": { "type": "string" },
+        "checkInDate": { "type": "string" },
+        "checkInTime": { "type": "string" },
+        "method": { "type": "string", "enum": ["QR_SCAN", "MEMBER_ID", "MANUAL"] },
+        "membershipStatusAtCheckIn": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "staffEmails", "memberId", "memberCode", "memberName",
+        "checkInDate", "checkInTime", "method", "membershipStatusAtCheckIn",
+        "recordedByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "Trainer": {
+      "title": "Trainer",
+      "description": "Gym trainer profile and salary record",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "specialization": { "type": "string" },
+        "monthlySalaryInr": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "staffEmails", "fullName", "phone", "specialization", "monthlySalaryInr", "active", "createdAt", "updatedAt"]
+    },
+    "GymExpense": {
+      "title": "GymExpense",
+      "description": "Gym operational expense entry for P&L calculation",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["RENT", "UTILITIES", "EQUIPMENT", "SALARY", "MAINTENANCE", "OTHER"] },
+        "amountInr": { "type": "number" },
+        "expenseDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "staffEmails", "title", "category", "amountInr", "expenseDate", "recordedByUid", "createdAt", "updatedAt"]
+    },
+    "ReminderLog": {
+      "title": "ReminderLog",
+      "description": "WhatsApp renewal and payment reminder audit trail",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "memberPhone": { "type": "string" },
+        "triggerType": { "type": "string", "enum": ["EXPIRY_7_DAYS", "EXPIRY_3_DAYS", "EXPIRY_TODAY", "PAYMENT_PENDING", "MANUAL"] },
+        "channel": { "type": "string", "enum": ["WHATSAPP_APP", "WHATSAPP_CLOUD_API"] },
+        "messageBody": { "type": "string" },
+        "deliveryStatus": { "type": "string", "enum": ["SENT", "DELIVERED", "QUEUED", "FAILED"] },
+        "sentDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "staffEmails", "memberId", "memberName", "memberPhone",
+        "triggerType", "channel", "messageBody", "deliveryStatus", "sentDate",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "DailyReport": {
+      "title": "DailyReport",
+      "description": "Automatically compiled daily operations and revenue snapshot",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "reportDate": { "type": "string" },
+        "totalActiveMembers": { "type": "integer" },
+        "newRegistrationsToday": { "type": "integer" },
+        "paymentsCollectedTodayInr": { "type": "number" },
+        "pendingPaymentsInr": { "type": "number" },
+        "expiredTodayCount": { "type": "integer" },
+        "expiringSoonCount": { "type": "integer" },
+        "totalDailyRevenueInr": { "type": "number" },
+        "totalDailyExpensesInr": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "staffEmails", "reportDate", "totalActiveMembers", "newRegistrationsToday",
+        "paymentsCollectedTodayInr", "pendingPaymentsInr", "expiredTodayCount", "expiringSoonCount",
+        "totalDailyRevenueInr", "totalDailyExpensesInr", "createdAt", "updatedAt"
+      ]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Gym staff role and granular permissions controlled by Owner",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "staffEmails": { "type": "array" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["STAFF", "ADMIN"] },
+        "canRegisterMembers": { "type": "boolean" },
+        "canMarkAttendance": { "type": "boolean" },
+        "canRecordPayments": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "staffEmails", "fullName", "email", "phone", "role",
+        "canRegisterMembers", "canMarkAttendance", "canRecordPayments", "active",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user workspace selection and profile"
+    },
+    "/gyms/{gymId}": {
+      "schema": { "$ref": "#/entities/GymWorkspace" },
+      "description": "Gym workspace owned by gymId == ownerId"
+    },
+    "/gyms/{gymId}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/MembershipPlan" },
+      "description": "Gym membership plans"
+    },
+    "/gyms/{gymId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/GymMember" },
+      "description": "Gym registered members"
+    },
+    "/gyms/{gymId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/MemberPayment" },
+      "description": "Member payment transactions and receipts"
+    },
+    "/gyms/{gymId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Member daily attendance check-ins"
+    },
+    "/gyms/{gymId}/trainers/{trainerId}": {
+      "schema": { "$ref": "#/entities/Trainer" },
+      "description": "Gym trainers"
+    },
+    "/gyms/{gymId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/GymExpense" },
+      "description": "Gym operational expenses"
+    },
+    "/gyms/{gymId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderLog" },
+      "description": "WhatsApp reminder history"
+    },
+    "/gyms/{gymId}/daily_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/DailyReport" },
+      "description": "Auto-compiled daily gym reports"
+    },
+    "/gyms/{gymId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Gym staff role assignments"
+    }
+  }
+}

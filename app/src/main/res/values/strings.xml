@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Gym Manager</string>
+    <string name="brand_tagline">Operations, Renewals &amp; Revenue Command</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_members">Members</string>
+    <string name="nav_checkin">Check-In</string>
+    <string name="nav_payments">Payments</string>
+    <string name="nav_operations">More</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="empty_members_title">No Members Registered Yet</string>
+    <string name="empty_members_desc">Tap Register Member to onboard your first athlete with auto-generated Member ID and QR Pass.</string>
+    <string name="whatsapp_consent_label">Member consents to WhatsApp renewal &amp; payment reminders</string>
+    <string name="camera_permission_rationale">Camera access is required to scan member QR check-in passes. You can also check in using Member ID or phone.</string>
+</resources>

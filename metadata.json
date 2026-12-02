@@ -1,0 +1,6 @@
+{
+  "name": "Gym Manager",
+  "description": "Mobile-first Gym Management System with member registration, expiry tracking, INR payments & receipts, WhatsApp renewal reminders, daily reports, attendance check-in, and role-based access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
